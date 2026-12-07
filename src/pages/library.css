@@ -1,0 +1,40 @@
+.library-banner-viewport {
+  container-type: size;
+}
+
+.library-banner-art {
+  /* Khoảng cách tới mặt đá tính trên ảnh đã phủ kín banner. */
+  --art-width: max(100cqw, calc(100cqh * var(--art-ratio)));
+  width: var(--art-width);
+  height: calc(var(--art-width) / var(--art-ratio));
+  top: calc((100cqh - var(--art-width) / var(--art-ratio)) / 2);
+  left: clamp(calc(100cqw - var(--art-width)), calc(50cqw - var(--art-width) * var(--rock-x)), 0px);
+}
+
+.library-banner-mascot {
+  left: calc(100% * var(--rock-x));
+  top: calc(100% * var(--rock-y));
+  width: clamp(8.25rem, 18cqw, 14rem);
+  /* Đế giày nằm ở 98% chiều cao viewBox của mascot. */
+  translate: -50% -98%;
+}
+
+.library-banner-mascot::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 96.5%;
+  width: 34%;
+  height: 4%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgb(47 35 52 / 24%);
+  filter: blur(2px);
+}
+
+@media (min-width: 1024px) {
+  .library-banner-art {
+    left: auto;
+    right: 0;
+  }
+}

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>VSign local model QA</title><style>body{font:16px system-ui;padding:25px;background:#f2f6fc;color:#21375b}canvas{background:#eee;width:320px}pre{white-space:pre-wrap}</style></head><body>
+<h1>Local models — fixture verification (no webcam)</h1><p id="state">Loading MediaPipe and TFJS from local assets…</p><canvas id="sample" width="640" height="480"></canvas><pre id="report"></pre><div id="root" style="display:none"></div>
+<script type="module">
+import * as engine from '/src/ai/hand-local.js';
+const report=document.querySelector('#report'),state=document.querySelector('#state');
+const log=(s)=>{report.textContent+=s+'\n';};
+try{
+ const [tracker,cnn]=await Promise.all([engine.getTracker(),engine.getClassifier()]);
+ log('PASS local hand tracker '+tracker.runtime+' loaded. CNN loaded: '+cnn.backend+' · '+cnn.labels.length+' labels');
+ const frame=document.querySelector('canvas'),g=frame.getContext('2d');
+ const buffers=[document.createElement('canvas'),document.createElement('canvas')];
+ let detected=0,masks=0,correct=0;
+ for(const label of engine.LEGACY_LABELS){
+  const im=new Image();im.src='legacy-signs/'+(/^\d$/.test(label)?'number-'+label:label)+'.png';await im.decode();
+  g.fillStyle='#EFEFEF';g.fillRect(0,0,640,480);const scale=Math.min(570/im.width,420/im.height),w=im.width*scale,h=im.height*scale;g.drawImage(im,(640-w)/2,(480-h)/2,w,h);
+  let hands=await engine.detectHands(tracker,frame,true);
+  if(!hands.length){await new Promise(r=>setTimeout(r,100));hands=await engine.detectHands(tracker,frame,true);}
+  if(!hands.length){log(label+': no hand detected');continue;}
+  detected++;const a=engine.extractHandMask(frame,hands[0].points,buffers),b=engine.extractHandMask(frame,hands[0].points,buffers,true);
+  if(!a||!b){log(label+': '+hands[0].points.length+' landmarks; mask rejected');continue;}
+  masks++;const p=await engine.classifyHand(cnn,a),q=await engine.classifyHand(cnn,b);
+  const fused=await engine.classifySymbol(cnn,hands[0],a,/\d/.test(label)?'digits':'letters');
+  if(fused.label===label)correct++;
+  log(label+': '+hands[0].points.length+' landmarks; pose + CNN: '+(fused.label||'uncertain')+' ('+(fused.source||'reject')+'); CNN only: '+(p.label||'uncertain')+' | flip '+(q.label||'uncertain'));
+ }
+ log('Detected '+detected+'/16; masks '+masks+'/16; pose+CNN reference match '+correct+'/16 (same source photos, not independent validation).');
+ state.textContent='DONE: actual local model execution';
+}catch(e){state.textContent='ERROR: '+e.message;log(e.stack||String(e));}
+</script></body></html>

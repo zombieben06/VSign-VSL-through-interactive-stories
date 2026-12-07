@@ -1,0 +1,15 @@
+@echo off
+cd /d "%~dp0"
+where node >nul 2>nul
+if errorlevel 1 (
+  echo Please install Node.js 20 or 22 LTS: https://nodejs.org/
+  pause
+  exit /b 1
+)
+echo.
+echo VSign -- local browser AI
+echo Open http://localhost:5173/ in Chrome or Edge.
+echo Keep this window open. Press Ctrl+C to stop.
+echo.
+node scripts\serve-dist.mjs
+pause
