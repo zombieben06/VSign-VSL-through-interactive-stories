@@ -147,12 +147,12 @@ function Player({ story, startAt }) {
       {/* Lời dẫn */}
       <AnimatePresence mode="wait">
         {phase === 'narrate' && (
-          <motion.div key={`n-${index}`} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} className="absolute inset-x-0 bottom-0 z-20 p-3 sm:p-6">
-            <div className="mx-auto flex max-w-4xl items-center gap-3 rounded-4xl bg-white/95 p-3 shadow-lift backdrop-blur sm:p-4">
+          <motion.div key={`n-${index}`} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} className="story-caption absolute inset-x-0 bottom-0 z-20">
+            <div className="mx-auto flex max-w-4xl items-center gap-2 rounded-4xl bg-white/95 p-2.5 shadow-lift sm:gap-3 sm:p-4 lg:backdrop-blur">
               <button className="btn-icon h-12 w-12 shrink-0" onClick={back} disabled={index === 0} aria-label="Cảnh trước"><ArrowLeft size={20} /></button>
-              <button className="flex min-h-[64px] flex-1 items-center gap-3 text-left" onClick={next} aria-live="polite">
+              <button className="story-caption-text flex min-h-[64px] min-w-0 flex-1 items-center gap-3 text-left" onClick={next} aria-live="polite">
                 {hasVietnameseVoice() && <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-600 sm:flex" onClick={(e) => { e.stopPropagation(); speak(scene.text, { enabled: true, rate: settings.voiceRate }); }} role="button" aria-label="Đọc lại"><Volume2 size={18} /></span>}
-                <span className="font-display text-lg font-semibold leading-snug sm:text-2xl">{tw.shown}<span className={tw.complete ? 'hidden' : 'animate-pulse'}>▍</span></span>
+                <span className="font-display text-base font-semibold leading-snug sm:text-2xl">{tw.shown}<span className={tw.complete ? 'hidden' : 'animate-pulse'}>▍</span></span>
               </button>
               <SpringButton className="btn-primary h-14 w-14 shrink-0 rounded-full p-0" onClick={next} aria-label={sign && !results[sign.id] ? 'Đến tình huống' : 'Cảnh tiếp theo'}><ArrowRight size={24} /></SpringButton>
             </div>
@@ -163,9 +163,9 @@ function Player({ story, startAt }) {
       {/* Tình huống ký hiệu */}
       <AnimatePresence>
         {phase === 'sign' && sign && !practiceOpen && (
-          <motion.div className="absolute inset-0 z-20 flex items-end justify-end bg-ink/20 p-3 sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div className="story-sign-layer absolute inset-0 z-20 flex items-end justify-end bg-ink/20 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.section initial={{ x: reduce ? 0 : 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 40, opacity: 0 }} transition={{ type: 'spring', damping: 24 }}
-              className="max-h-[78dvh] w-full max-w-md overflow-y-auto rounded-5xl bg-white p-5 shadow-lift sm:mr-[2vw] sm:p-6" aria-label={`Học ký hiệu ${sign.word}`}>
+              className="story-sign-card max-h-full w-full max-w-md overflow-y-auto overscroll-contain rounded-5xl bg-white p-4 shadow-lift sm:mr-[2vw] sm:p-6" aria-label={`Học ký hiệu ${sign.word}`}>
               <p className="flex items-center gap-2 text-sm font-semibold text-sky-600"><Sparkles size={16} /> {sign.kind==='vsl'?'Tình huống giao tiếp':'Nhiệm vụ AI trong truyện'}</p>
               <p className="mt-1 text-ink-soft">{scene.prompt}</p>
               <h2 className="mt-3 text-4xl font-extrabold text-ink">{sign.word}</h2>
@@ -204,7 +204,7 @@ function Player({ story, startAt }) {
 
 function StorySignReview({ signs, region, paused, onFinish }) {
   return (
-    <motion.div className="absolute inset-x-0 bottom-0 top-[76px] z-20 flex overflow-y-auto p-3 sm:top-20 sm:p-6"
+    <motion.div className="immersive-content absolute inset-x-0 bottom-0 z-20 flex overflow-y-auto overscroll-contain"
       initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
       <section aria-labelledby="story-sign-review" className="mx-auto my-auto w-full max-w-5xl rounded-5xl bg-gradient-to-br from-white via-[#F7F9FF] to-[#EDF5FC] p-4 shadow-lift ring-1 ring-white sm:p-7">
         <div className="flex items-center gap-3 sm:gap-4">
@@ -238,7 +238,7 @@ function Completion({ story, data, onRestart }) {
     ['Hoàn tất phần ôn ký hiệu', true],
   ];
   return (
-    <motion.div className="absolute inset-0 z-30 flex items-center justify-center overflow-y-auto bg-ink/45 p-3 backdrop-blur-md sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+    <motion.div className="immersive-results absolute inset-0 z-30 flex justify-center overflow-y-auto overscroll-contain bg-ink/45 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <motion.section initial={{ scale: 0.9, y: 30 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', damping: 20 }} className="relative my-auto w-full max-w-3xl overflow-hidden rounded-5xl bg-white" aria-label="Hoàn thành câu chuyện">
         <div className="relative h-40 overflow-hidden sm:h-48">
           <Scene name={story.cover} className="absolute inset-0 h-full w-full" />

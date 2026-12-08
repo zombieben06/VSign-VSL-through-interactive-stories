@@ -1,0 +1,213 @@
+/* Insets shared by the app shell and the fixed learning screens. */
+#root {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+body:has(.app-modal, .quiz-stage) {
+  overflow: hidden;
+}
+
+.app-header {
+  padding-top: env(safe-area-inset-top);
+}
+
+.app-user-menu {
+  width: min(16rem, calc(100vw - 1.5rem - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-height: calc(100dvh - 5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
+.app-modal {
+  --modal-padding: 0px;
+  padding: max(var(--modal-padding), env(safe-area-inset-top)) max(var(--modal-padding), env(safe-area-inset-right)) max(var(--modal-padding), env(safe-area-inset-bottom)) max(var(--modal-padding), env(safe-area-inset-left));
+}
+
+.app-modal-content {
+  max-height: min(92dvh, calc(100dvh - max(var(--modal-padding), env(safe-area-inset-top)) - max(var(--modal-padding), env(safe-area-inset-bottom))));
+}
+
+.immersive-stage {
+  --frame-padding: .75rem;
+  --toolbar-height: 4.5rem;
+}
+
+.immersive-toolbar {
+  padding: calc(var(--frame-padding) + env(safe-area-inset-top)) max(var(--frame-padding), env(safe-area-inset-right)) var(--frame-padding) max(var(--frame-padding), env(safe-area-inset-left));
+}
+
+.immersive-content,
+.story-sign-layer {
+  top: calc(var(--toolbar-height) + env(safe-area-inset-top));
+}
+
+.immersive-content,
+.immersive-results,
+.immersive-pause,
+.story-caption,
+.story-sign-layer {
+  padding: var(--frame-padding) max(var(--frame-padding), env(safe-area-inset-right)) max(var(--frame-padding), env(safe-area-inset-bottom)) max(var(--frame-padding), env(safe-area-inset-left));
+}
+
+.immersive-results,
+.immersive-pause {
+  padding-top: max(var(--frame-padding), env(safe-area-inset-top));
+}
+
+.story-caption-text {
+  overflow-wrap: anywhere;
+}
+
+.quiz-stage-content {
+  --quiz-padding: .75rem;
+  padding: max(var(--quiz-padding), env(safe-area-inset-top)) max(var(--quiz-padding), env(safe-area-inset-right)) max(var(--quiz-padding), env(safe-area-inset-bottom)) max(var(--quiz-padding), env(safe-area-inset-left));
+}
+
+@media (min-width: 640px) {
+  .app-modal { --modal-padding: 1.5rem; }
+  .immersive-stage { --frame-padding: 1.25rem; --toolbar-height: 5.5rem; }
+  .quiz-stage-content { --quiz-padding: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .story-sign-layer { top: 0; }
+  .story-sign-card { max-height: 78dvh; }
+}
+
+@media (max-width: 1023px) {
+  .app-header-row {
+    height: 3.5rem;
+  }
+
+  .app-mobile-tabs {
+    padding: .25rem max(.375rem, env(safe-area-inset-right)) max(.25rem, env(safe-area-inset-bottom)) max(.375rem, env(safe-area-inset-left));
+  }
+
+  .app-footer {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+
+  .app-modal-content { padding: 1rem; }
+
+  .quiz-stage-header {
+    position: sticky;
+    top: max(.375rem, env(safe-area-inset-top));
+    z-index: 20;
+  }
+}
+
+@media (max-width: 359px) {
+  .app-header-row {
+    gap: .375rem;
+    padding-inline: .625rem;
+  }
+
+  .story-caption .btn-primary {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 540px) {
+  .app-header {
+    position: relative;
+  }
+
+  .app-header-row {
+    height: 3.25rem;
+  }
+
+  .app-mobile-tabs a {
+    min-height: 2.75rem;
+    flex-direction: row;
+    justify-content: center;
+    gap: .25rem;
+    padding: .125rem;
+  }
+
+  .app-mobile-tabs a > span:first-child {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .app-footer {
+    padding-bottom: calc(3.375rem + env(safe-area-inset-bottom));
+  }
+
+  .app-modal { --modal-padding: .5rem; }
+
+  .immersive-stage {
+    --frame-padding: .5rem;
+    --toolbar-height: 3.75rem;
+  }
+
+  .story-caption > div {
+    padding: .5rem;
+  }
+
+  .story-caption-text {
+    min-height: 2.75rem;
+  }
+
+  .story-caption-text > span:last-child {
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+  }
+
+  .story-sign-card {
+    margin-right: 0;
+    padding: .875rem;
+  }
+
+  .story-sign-card .sign-media-frame:not(.sign-media-fallback *) {
+    max-height: 9rem;
+  }
+
+  .quiz-stage-content { --quiz-padding: .625rem; }
+}
+
+@media (min-width: 520px) and (orientation: landscape) and (max-height: 540px) {
+  .mobile-media-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quiz-stage .mobile-media-pair .sign-media-frame:not(.sign-media-fallback *) {
+    max-height: 12rem;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 540px) {
+  .shop-layout {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+    gap: 1rem;
+  }
+
+  .shop-preview {
+    scroll-margin-top: .75rem;
+  }
+
+  .shop-stage {
+    height: clamp(9rem, 54dvh, 17rem);
+    aspect-ratio: auto;
+  }
+
+  .shop-mascot {
+    width: min(90%, 57dvh);
+  }
+
+  .shop-items {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  }
+}
+
+@media (min-width: 820px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 540px) {
+  .app-shell { container-type: inline-size; }
+
+  @container (min-width: 820px) {
+    .app-header-row { gap: .5rem; padding-inline: .625rem; }
+    .app-header-tabs { display: flex; }
+    .app-header-tabs a { min-height: 2.5rem; padding-inline: .3rem; }
+    .app-header-actions,
+    .app-stat-pills { gap: .375rem; }
+    .app-stat-pills a { padding-inline: .5rem; }
+    .app-mobile-tabs { display: none; }
+    .app-footer { padding-bottom: env(safe-area-inset-bottom); }
+  }
+}

@@ -274,13 +274,13 @@ function QuizRun({ run, onExit, onRetry }) {
   const streak = (() => { let s = 0; for (let k = answers.length - 1; k >= 0 && answers[k].correct; k--) s++; return s; })();
 
   return (
-    <motion.div className="quiz-stage fixed inset-0 z-[90] overflow-y-auto" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label="Bài kiểm tra">
+    <motion.div className="quiz-stage fixed inset-0 z-[90] overflow-y-auto overscroll-contain" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label="Bài kiểm tra">
       <div aria-hidden="true" className="quiz-stage-lines pointer-events-none fixed inset-0" />
-      <div className="relative mx-auto flex min-h-full max-w-4xl flex-col px-3 py-4 sm:px-6 sm:py-8">
+      <div className="quiz-stage-content relative mx-auto flex min-h-full max-w-4xl flex-col">
         {!result ? (
           <>
-            <header className="flex items-center gap-3 rounded-full bg-white/95 p-1.5 pr-3 shadow-lift">
-              <button onClick={onExit} className="btn-icon h-10 w-10" aria-label="Thoát bài kiểm tra"><X size={18} /></button>
+            <header className="quiz-stage-header flex items-center gap-3 rounded-full bg-white/95 p-1.5 pr-3 shadow-lift">
+              <button onClick={onExit} className="btn-icon h-10 w-10 shrink-0" aria-label="Thoát bài kiểm tra"><X size={18} /></button>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between text-xs font-semibold text-ink-soft"><span className="truncate">{run.topicLabel}</span><span>Câu {i + 1}/{questions.length}</span></div>
                 <div className="mt-1 flex gap-1">{questions.map((_, k) => <span key={k} className={`h-1.5 flex-1 rounded-full ${k < answers.length ? (answers[k].correct ? 'bg-mint-500' : 'bg-coral-500') : k === i ? 'bg-sky-500' : 'bg-ink/10'}`} />)}</div>
@@ -360,7 +360,7 @@ function Question({ q, picked, answer, region, ready, onStatus }) {
       {tiles ? (
         <VideoChoices className="mt-4" options={q.options} region={region} answer={q.answer} picked={picked} enabled={ready} onChoose={answer} onStatus={onStatus} />
       ) : (
-        <div className="mt-4 grid gap-4 md:grid-cols-[1.1fr_1fr]">
+        <div className="mobile-media-pair mt-4 grid gap-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <SignMedia signId={q.signId} region={region} hideLabel={!done} assessment onStatus={onStatus} />
           {q.type === 'truefalse' ? (
             <div className="grid content-center gap-3">

@@ -17,11 +17,12 @@ export function ImmersiveFrame({ children, progress, title, onExit, onRestart, p
     const on = () => setFs(isFullscreen());
     document.addEventListener('fullscreenchange', on);
     document.addEventListener('webkitfullscreenchange', on);
+    const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('fullscreenchange', on);
       document.removeEventListener('webkitfullscreenchange', on);
-      document.body.style.overflow = '';
+      document.body.style.overflow = overflow;
       stopSpeaking();
     };
   }, []);
@@ -37,11 +38,11 @@ export function ImmersiveFrame({ children, progress, title, onExit, onRestart, p
   const leave = () => { stopSpeaking(); exitFullscreen(); onExit(); };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-ink text-ink">
+    <div className="immersive-stage fixed inset-0 z-50 overflow-hidden bg-ink text-ink">
       {children}
       {/* Thanh điều khiển tối giản */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-3 p-3 sm:p-5">
-        <button className="btn-icon pointer-events-auto h-12 w-12 shadow-soft" onClick={() => setPaused(true)} aria-label="Tạm dừng"><Pause size={20} /></button>
+      <div className="immersive-toolbar pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-3">
+        <button className="btn-icon pointer-events-auto h-12 w-12 shrink-0 shadow-soft" onClick={() => setPaused(true)} aria-label="Tạm dừng"><Pause size={20} /></button>
         <div className="pointer-events-auto mx-auto min-w-0 max-w-lg flex-1 rounded-3xl bg-white/90 px-4 py-2 shadow-soft backdrop-blur" aria-label={`Tiến trình ${title}`}>
           <div className="mb-1 flex items-center justify-between gap-2"><p className="truncate text-xs font-bold sm:text-sm">{title}</p><span className="shrink-0 text-[10px] text-ink-mute">{Math.min(progress.length,progress.filter(p=>p==='done').length+1)}/{progress.length}</span></div>
           <div className="flex gap-1.5">{progress.map((p,i)=><span key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${p==='done'?'bg-sky-500':p==='current'?'bg-sky-300':'bg-ink/10'}`}/>)}</div>
@@ -54,8 +55,8 @@ export function ImmersiveFrame({ children, progress, title, onExit, onRestart, p
 
       <AnimatePresence>
         {paused && (
-          <motion.div className="absolute inset-0 z-40 flex items-center justify-center bg-ink/45 p-4 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <motion.div initial={{ scale: 0.92, y: 20 }} animate={{ scale: 1, y: 0 }} className="w-full max-w-sm rounded-5xl bg-white p-6 text-center" role="dialog" aria-label="Tạm dừng">
+          <motion.div className="immersive-pause absolute inset-0 z-40 flex justify-center overflow-y-auto overscroll-contain bg-ink/45 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <motion.div initial={{ scale: 0.92, y: 20 }} animate={{ scale: 1, y: 0 }} className="my-auto w-full max-w-sm rounded-5xl bg-white p-6 text-center" role="dialog" aria-label="Tạm dừng">
               <p className="label">Đã tạm dừng</p>
               <h2 className="mt-1 text-3xl font-bold">{title}</h2>
               <div className="mt-6 space-y-2">

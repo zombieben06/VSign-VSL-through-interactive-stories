@@ -84,7 +84,7 @@ export function TaskRunner({ title, kindLabel, bg, intro, tasks, rounds, onExit,
 
       <AnimatePresence mode="wait">
         {step === -1 && (
-          <motion.div key="intro" className="absolute inset-x-0 bottom-0 top-[72px] z-20 flex overflow-y-auto p-3 sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div key="intro" className="immersive-content absolute inset-x-0 bottom-0 z-20 flex overflow-y-auto overscroll-contain" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <section className={`mx-auto my-auto w-full max-w-3xl overflow-hidden rounded-5xl bg-white shadow-lift ${review ? 'task-festival' : 'task-challenge'}`}>
               <div className="task-intro-cover p-5 text-white sm:p-8">
                 <p className="text-sm font-bold text-white/80">{kindLabel}</p>
@@ -108,7 +108,7 @@ export function TaskRunner({ title, kindLabel, bg, intro, tasks, rounds, onExit,
         )}
 
         {task && (
-          <motion.div key={task.id} className="absolute inset-x-0 bottom-0 top-[72px] z-20 flex overflow-y-auto p-3 sm:p-6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+          <motion.div key={task.id} className="immersive-content absolute inset-x-0 bottom-0 z-20 flex overflow-y-auto overscroll-contain" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
             <section className={`mx-auto my-auto w-full max-w-5xl overflow-hidden rounded-5xl bg-white shadow-lift ${review ? 'task-festival' : 'task-challenge'}`}>
               <ol className="grid grid-cols-3 gap-px bg-slate-200 text-[11px] font-bold sm:text-sm" aria-label={review ? 'Các gian ngày hội' : 'Các chặng thử thách'}>
                 {rounds.map(({ label }, index) => (
@@ -140,7 +140,7 @@ export function TaskRunner({ title, kindLabel, bg, intro, tasks, rounds, onExit,
         )}
 
         {summary && (
-          <motion.div key="result" className="absolute inset-x-0 bottom-0 top-[72px] z-20 flex justify-center overflow-y-auto p-3 sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <motion.div key="result" className="immersive-content absolute inset-x-0 bottom-0 z-20 flex justify-center overflow-y-auto overscroll-contain" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             {renderResult(summary, restart)}
           </motion.div>
         )}
@@ -177,7 +177,7 @@ function TaskQuestion({ task, region, paused, answered, choose, skip }) {
     <>
       <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">{title}</h2>
       {!recognize && !match && <p className="mt-3 rounded-2xl bg-lilac-50 px-4 py-3 text-base font-medium">“{getSign(task.signId).situation || getSign(task.signId).meaning}”</p>}
-      <div className={`mt-4 grid items-start gap-3 ${recognize || match ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : ''}`}>
+      <div className={`mt-4 grid items-start gap-3 ${recognize || match ? 'mobile-media-pair md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : ''}`}>
         {(recognize || match) && <div>
           <p className="mb-1.5 text-xs font-bold text-ink-soft">{match ? 'Video để đối chiếu' : 'Video câu hỏi'}</p>
           <SignMedia signId={task.signId} region={task.referenceRegion} hideLabel={!answered} assessment paused={paused} onStatus={setReference} />
@@ -213,7 +213,7 @@ function Practice({ task, region, paused, answered, open, skip }) {
   return (
     <>
       <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">Thực hiện ký hiệu “{sign.word}”</h2>
-      <div className="mt-4 grid items-start gap-4 md:grid-cols-2">
+      <div className="mobile-media-pair mt-4 grid items-start gap-4 md:grid-cols-2">
         <SignMedia signId={sign.id} region={region} paused={paused} />
         <div>
           <p className="text-sm text-ink-soft">Xem vị trí bàn tay, hướng lòng bàn tay và cách chuyển động. Khi sẵn sàng, hãy thử làm theo.</p>

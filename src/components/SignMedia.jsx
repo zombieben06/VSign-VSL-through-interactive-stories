@@ -70,11 +70,11 @@ function Player({clip,autoPlay,compact,hideLabel,review,paused,label,onFail,onRe
  const toggle=()=>action(()=>clip.type==='mp4'?(video.current.paused?video.current.play():video.current.pause()):playing?player.current?.pause():player.current?.play());
  const setSpeed=r=>action(async()=>{if(clip.type==='mp4'){video.current.playbackRate=r;setRate(r);}else{await player.current?.rate(r);if(clip.type==='vimeo')setRate(r);}});
  const toggleLoop=()=>action(async()=>{const next=!loop;if(clip.type==='mp4')video.current.loop=next;else await player.current?.loop(next);setLoop(next);});
- return <><div className={`relative overflow-hidden bg-[#223B54] ${review?'review-media-frame aspect-video':compact&&!hideLabel?'aspect-[4/3]':'aspect-video'}`}>
+ return <><div className={`sign-media-frame relative overflow-hidden bg-[#223B54] ${review?'review-media-frame aspect-video':compact&&!hideLabel?'aspect-[4/3]':'aspect-video'}`}>
   {clip.type==='mp4'?<video ref={video} src={clip.url} aria-label={label} className="h-full w-full object-contain" muted playsInline loop={loop} autoPlay={autoPlay&&!paused} preload="auto" onLoadedData={ready} onError={fail} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onRateChange={e=>setRate(e.target.playbackRate)}/>:<div ref={host} className="absolute inset-0 flex items-center justify-center [&_iframe]:h-full [&_iframe]:w-full"/>}
   {state==='loading'&&<div className="absolute inset-0 grid place-content-center gap-1 bg-sky-50 p-1 text-center text-xs text-sky-700 sm:gap-2 sm:text-sm"><Loader2 className="mx-auto animate-spin"/>Đang tải video mẫu…</div>}
   {hideLabel&&clip.code&&state==='ready'&&<span aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-[12%] w-[44%] bg-[#1B6A85]"/>}
- </div><div className={`flex flex-wrap items-center gap-1.5 bg-white p-2 ${review?'review-media-tools':''}`}>
+ </div><div className={`sign-media-tools flex flex-wrap items-center gap-1.5 bg-white p-2 ${review?'review-media-tools':''}`}>
   <button className="btn-icon h-9 w-9" aria-label={playing?'Tạm dừng':'Phát video'} disabled={state!=='ready'} onClick={toggle}>{playing?<Pause size={16}/>:<Play size={16}/>}</button>
   <button className="btn-icon h-9 w-9" aria-label="Phát lại" disabled={state!=='ready'} onClick={()=>action(()=>clip.type==='mp4'?(video.current.currentTime=0,video.current.play()):player.current?.replay())}><RotateCcw size={15}/></button>
   <button className={`chip py-2 ${loop?'bg-sky-100 text-sky-700':'bg-lilac-50 text-ink-soft'}`} disabled={state!=='ready'} onClick={toggleLoop} aria-pressed={loop}><Repeat2 size={14}/> Lặp</button>
@@ -96,10 +96,10 @@ export function SignMedia({signId,region='bac',hideLabel=false,showWord=true,com
  if(!sign)return null;
  if(sign.kind!=='vsl'){
   const token=sign.sequence[Math.min(tokenIndex,sign.sequence.length-1)];
-  return <div className={`overflow-hidden rounded-3xl bg-white ring-1 ring-ink/10 ${className}`}><div className="relative flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-sky-50 to-lilac-100 p-4"><img src={REFERENCE_URL(token)} alt={hideLabel?'Ảnh mẫu bàn tay':`Mẫu ký tự ${token} từ Blue Family`} className="h-full max-h-[260px] w-full rounded-2xl object-contain mix-blend-multiply"/>{!hideLabel&&showWord&&<span className="absolute left-3 top-3 chip bg-white text-sky-700 text-lg">{token}</span>}</div><div className="flex flex-wrap items-center gap-2 p-3 text-xs text-ink-soft"><Hand size={16} className="text-sky-600"/> Ảnh mẫu từ bộ ký tự 3.3 · Không phải mẫu từ vựng VSL.</div></div>;
+  return <div className={`overflow-hidden rounded-3xl bg-white ring-1 ring-ink/10 ${className}`}><div className="sign-media-frame relative flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-sky-50 to-lilac-100 p-4"><img src={REFERENCE_URL(token)} alt={hideLabel?'Ảnh mẫu bàn tay':`Mẫu ký tự ${token} từ Blue Family`} className="h-full max-h-[260px] w-full rounded-2xl object-contain mix-blend-multiply"/>{!hideLabel&&showWord&&<span className="absolute left-3 top-3 chip bg-white text-sky-700 text-lg">{token}</span>}</div><div className="flex flex-wrap items-center gap-2 p-3 text-xs text-ink-soft"><Hand size={16} className="text-sky-600"/> Ảnh mẫu từ bộ ký tự 3.3 · Không phải mẫu từ vựng VSL.</div></div>;
  }
  return <div className={`overflow-hidden rounded-3xl bg-white ring-1 ring-ink/10 ${review?'review-media':''} ${className}`}>
- {!hideLabel&&(review?<h3 className="review-media-head px-3 py-2 font-display text-lg font-bold leading-tight sm:px-4 sm:py-3 sm:text-xl">{sign.word}</h3>:<div className="flex items-center justify-between gap-2 border-b border-ink/5 px-3 py-2.5"><span className="flex items-center gap-1.5 text-xs font-bold text-ink-soft"><Film size={14} className="text-sky-600"/>Video mẫu{showWord?' · '+sign.word:''}</span><span className="chip bg-sky-50 text-sky-700">{regionLabel(region)}</span></div>)}
+ {!hideLabel&&(review?<h3 className="review-media-head px-3 py-2 font-display text-lg font-bold leading-tight sm:px-4 sm:py-3 sm:text-xl">{sign.word}</h3>:<div className="sign-media-title flex items-center justify-between gap-2 border-b border-ink/5 px-3 py-2.5"><span className="flex min-w-0 items-center gap-1.5 text-xs font-bold text-ink-soft"><Film size={14} className="shrink-0 text-sky-600"/><span>Video mẫu{showWord?' · '+sign.word:''}</span></span><span className="chip shrink-0 bg-sky-50 text-sky-700">{regionLabel(region)}</span></div>)}
  {usable&&status!=='error'?<Player key={clip.type+clip.url} clip={clip} compact={compact} autoPlay={autoPlay} hideLabel={hideLabel} review={review} paused={paused} label={hideLabel?'Video ký hiệu mẫu':`Video ký hiệu ${sign.word}`} onReady={()=>setLoaded(clip.url)} onFail={()=>{setLoaded(null);setFailed(clip.url);}}/>:assessment||review?<div className={`${review?'review-media-frame ':''}flex aspect-video flex-col items-center justify-center gap-1.5 bg-sky-50 p-2 text-center text-xs font-semibold text-ink-soft`}>{status==='loading'?<><Loader2 className="animate-spin" size={18}/>Đang tải video mẫu…</>:<><span>Video chưa tải được</span>{usable&&<button type="button" className="chip bg-white text-sky-700 ring-1 ring-sky-200" onClick={()=>setFailed(null)}><RotateCcw size={13}/> Tải lại video</button>}</>}</div>:<SourceCard sign={sign} region={region} onRetry={clip?()=>setFailed(null):null}/>}
  </div>;
 }
@@ -108,13 +108,13 @@ export function SignMedia({signId,region='bac',hideLabel=false,showWord=true,com
 function SourceCard({sign,region,onRetry}){
  const note=variantsFor(sign.id,region).note;
  const rows=[['Hình dạng tay',note?.handshape],['Vị trí',note?.location],['Hướng lòng bàn tay',note?.palm],['Chuyển động',note?.movement]].filter(r=>r[1]);
- return <div className="bg-gradient-to-br from-[#EAF3FF] via-white to-[#EAF8F2] p-4">
-  <div className="flex aspect-video flex-col items-center justify-center gap-2 rounded-2xl bg-[#223B54] p-4 text-center text-white">
+ return <div className="sign-media-fallback bg-gradient-to-br from-[#EAF3FF] via-white to-[#EAF8F2] p-4">
+  <div className="sign-media-frame flex min-h-min flex-col items-center justify-center gap-2 rounded-2xl bg-[#223B54] p-3 text-center text-white sm:aspect-video sm:p-4">
    <Film size={28} className="opacity-80"/><p className="font-semibold">Video mẫu “{sign.word}” đang tải chậm</p>
    <p className="max-w-xs text-xs text-white/75">Kiểm tra kết nối mạng rồi thử lại. Video phát trực tiếp từ QIPEDC – Bộ GD&ĐT.</p>
    {onRetry&&<button className="btn mt-1 bg-white px-4 py-2 text-sm text-sky-700" onClick={onRetry}><RotateCcw size={15}/> Tải lại video</button>}
   </div>
-  {rows.length>0&&<dl className="mt-3 grid gap-1.5 rounded-2xl bg-white/80 p-3 ring-1 ring-ink/5">{rows.map(([k,val])=><div key={k} className="flex gap-2 text-xs"><dt className="w-32 shrink-0 font-semibold text-ink-mute">{k}</dt><dd className="text-ink">{val}</dd></div>)}</dl>}
+  {rows.length>0&&<dl className="sign-media-fallback-notes mt-3 grid gap-1.5 rounded-2xl bg-white/80 p-3 ring-1 ring-ink/5">{rows.map(([k,val])=><div key={k} className="grid gap-0.5 text-xs sm:grid-cols-[minmax(0,8rem)_1fr] sm:gap-2"><dt className="font-semibold text-ink-mute">{k}</dt><dd className="min-w-0 text-ink">{val}</dd></div>)}</dl>}
  </div>;
 }
 

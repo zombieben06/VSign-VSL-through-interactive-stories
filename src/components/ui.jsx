@@ -44,20 +44,26 @@ export function ProgressBar({ value, className = '', color = 'bg-sky-500', track
 
 export function Modal({ open, onClose, children, className = '', label = 'Hộp thoại', dismissable = true, wide = false }) {
   const ref = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape' && dismissable) onClose?.(); };
+    const onKey = (e) => { if (e.key === 'Escape' && dismissable) closeRef.current?.(); };
     window.addEventListener('keydown', onKey);
     const prev = document.activeElement;
-    setTimeout(() => ref.current?.focus(), 30);
-    return () => { window.removeEventListener('keydown', onKey); prev?.focus?.(); };
-  }, [open, onClose, dismissable]);
+    const focusTimer = setTimeout(() => ref.current?.focus({ preventScroll: true }), 30);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKey);
+      prev?.focus?.({ preventScroll: true });
+    };
+  }, [open, dismissable]);
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-[80] flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => { if (e.target === e.currentTarget && dismissable) onClose?.(); }}>
+        <motion.div className="app-modal fixed inset-0 z-[80] flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => { if (e.target === e.currentTarget && dismissable) onClose?.(); }}>
           <motion.div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label}
-            className={`relative max-h-[92dvh] w-full overflow-y-auto rounded-t-4xl bg-white p-6 outline-none sm:rounded-4xl sm:p-8 ${wide ? 'sm:max-w-5xl' : 'sm:max-w-lg'} ${className}`}
+            className={`app-modal-content relative w-full overflow-y-auto overscroll-contain rounded-t-4xl bg-white p-6 outline-none sm:rounded-4xl sm:p-8 ${wide ? 'sm:max-w-5xl' : 'sm:max-w-lg'} ${className}`}
             initial={{ y: 40, opacity: 0, scale: 0.98 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 30, opacity: 0 }} transition={{ type: 'spring', damping: 26, stiffness: 300 }}>
             {dismissable && <button className="btn-icon absolute right-4 top-4 z-10" onClick={onClose} aria-label="Đóng"><X size={20} /></button>}
             {children}
@@ -109,7 +115,7 @@ export function StatusChip({ status, stars }) {
 export function Toasts() {
   const { toasts, dismissToast } = useApp();
   return createPortal(
-    <div className="pointer-events-none fixed inset-x-0 top-3 z-[100] flex flex-col items-center gap-2 px-3" aria-live="polite">
+    <div className="pointer-events-none fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-[100] flex flex-col items-center gap-2 px-3" aria-live="polite">
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.button key={t.id} layout onClick={() => dismissToast(t.id)} initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }}

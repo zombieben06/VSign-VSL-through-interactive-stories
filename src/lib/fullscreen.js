@@ -1,13 +1,17 @@
 /** Fullscreen API của trình duyệt – phải gọi trong sự kiện người dùng (click). */
 export const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
 
-export function enterFullscreen() {
+export async function enterFullscreen() {
   const el = document.documentElement;
   try {
-    if (isFullscreen()) return;
+    if (isFullscreen()) return true;
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
-    req?.call(el)?.catch?.(() => {});
-  } catch { /* iOS Safari không hỗ trợ – giao diện vẫn chiếm toàn màn hình */ }
+    if (!req) return false;
+    await req.call(el);
+    return isFullscreen();
+  } catch {
+    return false;
+  }
 }
 
 export function exitFullscreen() {

@@ -56,16 +56,16 @@ export default function Shop() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[400px_1fr]">
+      <div className="shop-layout grid grid-cols-1 gap-6 lg:grid-cols-[400px_minmax(0,1fr)]">
         {/* Sân khấu thử đồ */}
-        <div ref={stage} className="scroll-mt-20 lg:sticky lg:top-24 lg:self-start">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-5xl shadow-lift ring-1 ring-ink/5">
+        <div ref={stage} className="shop-preview min-w-0 scroll-mt-20 lg:sticky lg:top-24 lg:self-start">
+          <div className="shop-stage relative aspect-[4/5] overflow-hidden rounded-5xl shadow-lift ring-1 ring-ink/5">
             <Scene name={backdrop.scene} time={backdrop.time ?? 'day'} className="absolute inset-0 h-full w-full" />
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#13263F]/35 to-transparent" />
             <div className="absolute bottom-[7%] left-1/2 h-[7%] w-[62%] -translate-x-1/2 rounded-[50%] bg-white/35 blur-[2px]" />
             <div className="absolute bottom-[6%] left-1/2 h-[5%] w-[52%] -translate-x-1/2 rounded-[50%] border-2 border-white/70 bg-gradient-to-b from-white/60 to-white/10" />
             <div className="absolute inset-x-0 bottom-[7%] flex justify-center">
-              <motion.div initial={{ scale: 0.94, y: 8 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', damping: 18 }} className="w-[96%]">
+              <motion.div initial={{ scale: 0.94, y: 8 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', damping: 18 }} className="shop-mascot w-[96%]">
                 <Mascot pose={pose} mood={mood} equip={previewEquip} greet={false} className="block w-full" />
               </motion.div>
             </div>
@@ -101,7 +101,7 @@ export default function Shop() {
         </div>
 
         {/* Danh mục */}
-        <div>
+        <div className="min-w-0">
           <p className="label">Tủ đồ của {heroName()}</p>
           <h1 className="text-4xl font-extrabold">Trang phục & phụ kiện</h1>
           <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold">
@@ -113,7 +113,7 @@ export default function Shop() {
               return <button key={k} onClick={() => { setSlot(k); setPreview(null); }} aria-pressed={slot === k} className={`chip shrink-0 px-4 py-2 text-sm ring-1 ${slot === k ? 'bg-sky-500 text-white ring-sky-500' : 'bg-white ring-ink/10'}`}>{l}<span className={`rounded-full px-1.5 text-[10px] ${slot === k ? 'bg-white/25' : 'bg-lilac-100 text-ink-mute'}`}>{own}/{n}</span></button>;
             })}
           </div>
-            <motion.div key={slot} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.16 }} className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+            <motion.div key={slot} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.16 }} className="shop-items mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
               {items.map((item) => {
                 const R = RARITY[item.rarity];
                 const owned = profile.owned.includes(item.id);

@@ -19,7 +19,7 @@ const NAV = [
 export function StatPills({ compact = false }) {
   const { profile, xpAvailable, level } = useApp();
   return (
-    <div className="flex items-center gap-2">
+    <div className="app-stat-pills flex items-center gap-2">
       <Link to="/progress" className="chip bg-white px-2 py-2 text-sm ring-1 ring-ink/10 sm:px-3" title="Chuỗi ngày học">
         <Flame size={16} className={profile.streak.count ? 'fill-coral-300 text-coral-500' : 'text-ink-mute'} />
         {profile.streak.count}<span className={compact ? 'sr-only' : 'hidden xl:inline'}> ngày</span>
@@ -50,7 +50,7 @@ function UserMenu() {
       </button>
       <AnimatePresence>
         {open && (
-          <motion.div role="menu" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="absolute right-0 top-14 z-50 w-64 rounded-3xl bg-white p-2 shadow-lift ring-1 ring-ink/10">
+          <motion.div role="menu" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="app-user-menu absolute right-0 top-full z-50 mt-2 w-64 overflow-y-auto overscroll-contain rounded-3xl bg-white p-2 shadow-lift ring-1 ring-ink/10">
             <div className="flex items-center gap-3 px-3 py-2">
               <Avatar index={profile.avatar} size={44} />
               <div className="min-w-0"><p className="truncate font-semibold">{profile.name}</p><p className="truncate text-xs text-ink-soft">{session?.guest ? 'Tài khoản trải nghiệm' : profile.email} · {regionLabel(profile.region)}</p></div>
@@ -75,32 +75,32 @@ function ScrollToPageTop() {
 export function AppShell({ children, onTabIntent }) {
   const { profile } = useApp();
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="app-shell flex min-h-dvh flex-col">
       <ScrollToPageTop />
-      <header className="sticky top-0 z-40 border-b border-ink/5 bg-lilac-50/85 backdrop-blur-md">
-        <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-3 px-4 sm:px-6">
+      <header className="app-header sticky top-0 z-40 border-b border-ink/5 bg-lilac-50/95 lg:bg-lilac-50/85 lg:backdrop-blur-md">
+        <div className="app-header-row mx-auto flex h-[68px] max-w-7xl items-center gap-3 px-4 sm:px-6">
           <Link to="/library" aria-label="VSign – Thư viện truyện"><Logo /></Link>
-          <nav className="mx-auto hidden items-center gap-0.5 rounded-full bg-white/70 p-1 ring-1 ring-ink/5 lg:flex xl:gap-1" aria-label="Điều hướng chính">
+          <nav className="app-header-tabs mx-auto hidden items-center gap-0.5 rounded-full bg-white/70 p-1 ring-1 ring-ink/5 lg:flex xl:gap-1" aria-label="Điều hướng chính">
             {NAV.map(({ to, label, icon: I }) => (
               <NavLink key={to} to={to} onPointerEnter={() => onTabIntent(to)} onFocus={() => onTabIntent(to)} className={({ isActive }) => `flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-semibold transition xl:gap-1.5 xl:px-3 xl:text-sm ${isActive ? 'bg-sky-500 text-white' : 'text-ink-soft hover:bg-white hover:text-ink'}`}>
-                <I size={17} /> {label}
+                <I size={17} aria-hidden="true" /> <span>{label}</span>
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <div className="app-header-actions ml-auto flex items-center gap-2 lg:ml-0">
             <StatPills />
             {profile.plan === 'free' && <Link to="/pricing" className="btn-sun hidden shrink-0 whitespace-nowrap px-4 py-2 text-sm xl:inline-flex"><Crown size={16} /> Nâng cấp</Link>}
             <UserMenu />
           </div>
         </div>
       </header>
-      <main className="flex-1">{children}</main>
-      <SiteFooter className="pb-20 lg:pb-0" />
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/5 bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur lg:hidden" aria-label="Điều hướng">
-        <div className="grid grid-cols-6">
+      <main className="min-w-0 flex-1">{children}</main>
+      <SiteFooter className="app-footer" />
+      <nav className="app-mobile-tabs fixed inset-x-0 bottom-0 z-40 border-t border-ink/5 bg-white/95 lg:hidden" aria-label="Điều hướng">
+        <div className="mx-auto grid max-w-3xl grid-cols-6">
           {NAV.map(({ to, label, icon: I }) => (
             <NavLink key={to} to={to} onPointerEnter={() => onTabIntent(to)} onFocus={() => onTabIntent(to)} className={({ isActive }) => `flex min-w-0 flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[10px] font-semibold sm:text-[11px] ${isActive ? 'text-sky-600' : 'text-ink-mute'}`}>
-              {({ isActive }) => (<><span className={`flex h-8 w-full max-w-12 items-center justify-center rounded-full ${isActive ? 'bg-sky-100' : ''}`}><I size={19} /></span>{label}</>)}
+              {({ isActive }) => (<><span className={`flex h-7 w-full max-w-12 shrink-0 items-center justify-center rounded-full ${isActive ? 'bg-sky-100' : ''}`}><I size={19} aria-hidden="true" /></span><span className="leading-tight">{label}</span></>)}
             </NavLink>
           ))}
         </div>

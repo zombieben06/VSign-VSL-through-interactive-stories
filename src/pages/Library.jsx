@@ -53,9 +53,9 @@ export default function Library() {
               <Mascot pose="present" mood="happy" equip={profile.equip} title="" className="relative block w-full" />
             </div>
           </div>
-          <div className="absolute inset-0 z-[1] bg-gradient-to-b from-white/95 via-white/65 to-transparent lg:bg-gradient-to-r lg:from-white/90 lg:via-white/50" />
+          <div className="library-banner-shade absolute inset-0 z-[1] bg-gradient-to-b from-white/95 via-white/65 to-transparent lg:bg-gradient-to-r lg:from-white/90 lg:via-white/50" />
         </div>
-        <div className="relative z-10 px-6 pb-60 pt-6 sm:px-10 sm:pt-10 lg:min-h-[21rem] lg:pb-10 lg:pr-[30%]">
+        <div className="library-banner-content relative z-10 px-6 pb-60 pt-6 sm:px-10 sm:pt-10 lg:min-h-[21rem] lg:pb-10 lg:pr-[30%]">
           <div className="min-w-0 max-w-xl">
             <p className="label">{regionLabel(profile.region)} · Cấp {level.level}</p>
             <h1 className="mt-1 text-[clamp(1.75rem,6vw,3rem)] font-extrabold leading-tight">

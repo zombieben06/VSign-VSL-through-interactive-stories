@@ -84,10 +84,10 @@ function SignDetail({sign,onClose}){
    const v=variantsFor(sign.id,r.id),hasLocal=v.matched||v.video?.region===r.id;
    return <div key={r.id} className="min-w-0 space-y-2 rounded-3xl bg-lilac-50 p-3"><p className="font-display text-lg font-bold">{r.label}</p>{hasLocal?<><SignMedia signId={sign.id} region={r.id} compact autoPlay={false} showWord={false}/><Phonology signId={sign.id} region={r.id} compact all/></>:<div className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-3xl bg-white p-5 text-center"><BookOpen size={30} className="text-sky-500"/><p className="font-semibold">Chưa có mẫu riêng cho {r.label.toLowerCase()}</p><p className="text-xs text-ink-soft">Không dùng mẫu của miền khác để suy ra biến thể tại {cities[r.id]}.</p>{v.standard&&<a href={v.standard.url} target="_blank" rel="noreferrer" className="chip bg-sky-50 text-sky-700">Xem chuẩn quốc gia ↗</a>}</div>}</div>;
   })}</div>:
-   <div className="mt-4 grid gap-5 lg:grid-cols-[.95fr_1.05fr]">
+   <div className="mobile-media-pair mt-4 grid gap-5 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)]">
     <div className="min-w-0 space-y-3">
      {legacy&&sign.sequence.length>1&&<div className="flex gap-2">{sign.sequence.map((t,i)=><button key={i} className={`chip px-4 py-2 text-lg ${token===i?'bg-sky-500 text-white':'bg-lilac-50'}`} onClick={()=>setToken(i)}>{t}</button>)}</div>}
-     <SignMedia signId={sign.id} region={view} tokenIndex={token}/>
+     <SignMedia signId={sign.id} region={view} tokenIndex={token} paused={practice}/>
      {!legacy&&<p className="rounded-2xl bg-sky-50 p-3 text-xs leading-relaxed text-ink-soft">{!matching.length&&!variants.video?'Chưa có dữ liệu riêng cho '+regionLabel(view)+'. Nếu có mẫu tham khảo khác, địa phương được ghi trên thẻ nguồn.':'Video và mô tả có thể đến từ các nguồn/phiên bản khác nhau. Hãy đối chiếu trước khi học.'}</p>}
      <SpringButton className="btn-primary w-full" onClick={()=>setPractice(true)}><Camera size={18}/> {legacy?'Luyện mẫu chữ/số':'Luyện theo mẫu'} </SpringButton>
      {view!==profile.region&&!legacy&&<p className="text-xs text-ink-mute">Bảng luyện mở theo miền học chính: {regionLabel(profile.region)}.</p>}
